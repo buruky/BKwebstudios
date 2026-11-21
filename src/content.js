@@ -57,10 +57,6 @@ export const content = {
     { name: "Always with Compassion", type: "Adult family home", img: "always-with-compassion", href: "https://alwayswithcompassion.com/",
       line: "A small adult family home where quality care and real connection come first.", // DRAFT wording
       details: "Designed and built from scratch: photo galleries of the suites, living spaces and backyard, a map, and a Schedule a Visit button up front." }, // DRAFT
-    // shortcut: temporary GitHub Pages link, swap for the real domain once Blue Touch launches.
-    { name: "Blue Touch AFH", type: "Adult family homes", img: "blue-touch", href: "https://buruky.github.io/BlueTouchAFH/",
-      line: "Two licensed adult family homes in Everett's Silver Lake neighborhood, offering 24/7 personalized senior care.",
-      details: "Designed and built from scratch around the homes' real photos: a page for each home with its own gallery, plus amenities, FAQ, and one-tap call and tour buttons." }, // DRAFT
     // Isaiah: not built by Buruk, took it over after launch. `details` claims only what he did, never "designed/built".
     { name: "Isaiah Café", type: "Café and catering", img: "isaiah-cafe", href: "https://www.isaiahcafe.com/",
       line: "A community café in Calgary serving Ethiopian Aggüdo coffee, fresh bakery, breakfast, and full-service catering.", // DRAFT wording

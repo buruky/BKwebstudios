@@ -68,6 +68,9 @@ export const content = {
     { name: "Galilee Adult Family Home", type: "Adult family home", img: "galilee", href: "https://galileeafh.net/",
       line: "A small adult family home in Mountlake Terrace offering memory, hospice, mental health and respite care with caregivers on site 24/7.", // DRAFT wording
       details: "Designed and built from scratch: a page for each level of care, a room-by-room photo tour, a live Google reviews feed, and Schedule a Tour and call buttons up front." }, // DRAFT
+    { name: "Buruk Yimesgen", type: "Personal portfolio", img: "buruk-yimesgen", href: "https://burukyimesgen.com/",
+      line: "My own portfolio: software engineering, Salesforce apps, research, and the studio, all in one place.", // DRAFT wording
+      details: "Designed and built from scratch: my name in Ge'ez script as interactive 3D glass over a street in Asmara, with a page for each side of my work." }, // DRAFT
   ],
   about: {
     title: "About",

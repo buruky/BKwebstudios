@@ -213,6 +213,7 @@
 .card img {
   display: block;
   width: 100%;
+  height: auto;   /* else the img's height="600" attribute beats aspect-ratio */
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: top;

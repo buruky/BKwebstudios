@@ -52,7 +52,7 @@ export default function App() {
       <a className="skip-link" href="#work">Skip to content</a>
       <Hero content={content} heroes={heroes} active={active} onSelect={select} />
       <Sections content={content} />
-      <SiteHeader content={content} />
+      <SiteHeader content={content} afhHref={`./${content.afh.path}`} />
       <BackToTop />
     </main>
   );

@@ -119,7 +119,7 @@ export const content = {
   // The /adult-family-homes/ page (AFH.jsx). DRAFT wording, Dec 2026. No testimonials yet.
   afh: {
     path: "adult-family-homes/",
-    homeLink: { title: "Run an adult family home?", line: "See the site package built for AFHs: open room banner, case manager page, caregiver hiring and more.", cta: "Websites for adult family homes" },
+    homeLink: { title: "Run an adult family home?", line: "See the AFH packages and add-on prices: open room banner, case manager page, caregiver hiring and more.", cta: "See AFH pricing" },
     title: "Websites for adult family homes",
     metaTitle: "Websites for adult family homes in Washington",
     note: "Families, case managers and caregivers all look you up before they call. Give them one place that shows your home, your care and your reviews.",
@@ -134,7 +134,7 @@ export const content = {
     },
     features: {
       title: "Built for AFHs",
-      note: "Everything an adult family home needs, ready on launch day.",
+      note: "All of this comes with AFH Complete. On AFH Starter, add the pieces you want.",
       items: [
         { name: "Open room banner", line: "Show when a room is open, right at the top of the site. Text me when a room opens or fills and I'll change it." },
         { name: "Case manager page", line: "Your care levels, specialties, languages spoken and a direct phone line, all on one page that case managers can check quickly." },
@@ -148,14 +148,32 @@ export const content = {
       ],
     },
     work: { title: "AFH work", note: "Adult family home sites I designed and built. Tap one to see it live." },
+    // Links to this page from the rest of the site: header, home Work section, /work page and footer.
+    link: "For AFHs",
+    workLink: "Adult family home sites",
+    // DRAFT prices. Add-on prices are the ones Buruk has charged AFH clients so far where there is one (Google
+    // profile, live reviews, referral page at $75 each); the rest come from his add-on price sheet.
     pricing: {
       title: "Pricing",
-      note: "One package with everything above. Your exact quote comes after the free call.",
-      name: "AFH package",
-      pricePrefix: "From",
-      items: ["Everything in Built for AFHs", "Up to 7 pages", "Basic SEO", "Launched within about 2 weeks"],
-      care: { name: "AFH care plan", line: "Open room updates, new photos and caregiver job posts, whenever you need them." },
-      note2: "A second language for families who read it best is quoted separately.",
+      note: "Two AFH packages, plus add-ons you can pick one at a time. Your exact quote comes after the free call.",
+      tiers: [
+        { name: "AFH Starter", price: "$750", items: ["Up to 3 pages: home, care and rooms, contact", "Open room banner", "Schedule a Tour and call buttons", "Mobile-friendly", "Launched and live"] },
+        { name: "AFH Complete", price: "$1,400", items: ["Everything in AFH Starter", "Up to 7 pages", "Case manager page", "Caregiver hiring page and application", "Live Google reviews and review QR code", "Google Business Profile setup", "Room and Care profile help", "Printable fact sheet", "Basic SEO"] },
+      ],
+      addons: {
+        name: "Add-ons",
+        note: "Add any of these to AFH Starter.",
+        items: [
+          { name: "Google Business Profile setup", price: "$75" },
+          { name: "Live Google reviews", price: "$75" },
+          { name: "Case manager page", price: "$75" },
+          { name: "Extra page", price: "$75 each" },
+          { name: "Caregiver application form", price: "$100" },
+          { name: "Second language", price: "$200" },
+          { name: "Another home on the same site", price: "Quoted" },
+        ],
+      },
+      care: { name: "AFH care plan", line: "Open room updates, new photos and caregiver job posts whenever you need them. Hosting included." },
     },
     faq: {
       title: "FAQ",

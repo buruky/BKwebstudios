@@ -15,10 +15,9 @@ const afhWork = content.work.filter((w) => w.type === "Adult family home");
 export default function AFH() {
   const { afh, pricing, primary } = content;
   const sheetRef = useReveal();
-  const price = `${afh.pricing.pricePrefix} ${pricing.tiers[1].price}`;
   return (
     <main id="top">
-      <a className="skip-link" href="#why">Skip to content</a>
+      <a className="skip-link" href="#work">Skip to content</a>
       <div ref={sheetRef} className={`${s.sheet} ${s.page}`}>
         <header className={s.banner}>
           <img src={photo} alt="" fetchPriority="high" />
@@ -30,6 +29,10 @@ export default function AFH() {
         </header>
 
         <div className={s.chapter}>
+          <Section id="work" title={afh.work.title} note={afh.work.note}>
+            <WorkList work={afhWork} details />
+          </Section>
+
           <Section id="why" title={afh.why.title} note={afh.why.note}>
             <ol className={a.why}>
               {afh.why.points.map((p, i) => (
@@ -52,32 +55,39 @@ export default function AFH() {
             </ul>
           </Section>
 
-          <Section id="work" title={afh.work.title} note={afh.work.note}>
-            <WorkList work={afhWork} details />
-          </Section>
         </div>
 
         <div className={`${s.chapter} ${s.sand}`}>
           <Section id="pricing" title={afh.pricing.title} note={afh.pricing.note}>
-            <div className={a.pricing}>
-              <div className={`${s.tier} ${s.featured} ${a.tier} ${s.r}`}>
-                <h3 className={s.tierName}>{afh.pricing.name}</h3>
-                <p className={s.price}>{price}</p>
-                <ul className={s.items}>
-                  {afh.pricing.items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-                <PillButton className={`${s.cta} ${s.small}`} href={primary.href} note={`${afh.bookNote} (${price})`}>{primary.label}</PillButton>
-              </div>
-              <div className={a.side}>
-                <div className={`${s.extra} ${s.r}`} style={{ "--i": 1 }}>
-                  <h3 className={s.tierName}>{afh.pricing.care.name}</h3>
-                  <p className={s.extraPrice}>{pricing.care.price}</p>
-                  <p className={s.line}>{afh.pricing.care.line}</p>
+            <div className={s.pricing}>
+              {afh.pricing.tiers.map((t, i) => (
+                <div key={t.name} className={`${s.tier} ${i === 1 ? s.featured : ""} ${s.r}`} style={{ "--i": i }}>
+                  <h3 className={s.tierName}>{t.name}</h3>
+                  <p className={s.price}>{t.price}</p>
+                  <ul className={s.items}>
+                    {t.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                  <PillButton className={`${s.cta} ${s.small}`} href={primary.href} note={`${afh.bookNote}: ${t.name} (${t.price})`}>{primary.label}</PillButton>
                 </div>
-                <ul className={`${s.terms} ${s.r}`} style={{ "--i": 2 }}>
-                  {[...pricing.terms, afh.pricing.note2].map((t) => <li key={t}>{t}</li>)}
+              ))}
+              <div className={`${s.tier} ${s.r}`} style={{ "--i": 2 }}>
+                <h3 className={s.tierName}>{afh.pricing.addons.name}</h3>
+                <p className={`${s.line} ${a.addonNote}`}>{afh.pricing.addons.note}</p>
+                <ul className={a.addons}>
+                  {afh.pricing.addons.items.map((x) => (
+                    <li key={x.name}><span>{x.name}</span><span className={a.addonPrice}>{x.price}</span></li>
+                  ))}
                 </ul>
+                <PillButton className={`${s.cta} ${s.small}`} href={primary.href} note={`${afh.bookNote}: add-ons`}>Get a quote</PillButton>
               </div>
+              <div className={`${s.extra} ${s.wide} ${s.r}`} style={{ "--i": 3 }}>
+                <h3 className={s.tierName}>{afh.pricing.care.name}</h3>
+                <p className={s.extraPrice}>{pricing.care.price}</p>
+                <p className={s.line}>{afh.pricing.care.line}</p>
+              </div>
+              <ul className={`${s.terms} ${s.r}`} style={{ "--i": 4 }}>
+                {pricing.terms.map((t) => <li key={t}>{t}</li>)}
+              </ul>
             </div>
           </Section>
         </div>
@@ -107,9 +117,9 @@ export default function AFH() {
           </section>
         </div>
 
-        <Footer content={page} home="../" />
+        <Footer content={page} home="../" afhHref="./" />
       </div>
-      <SiteHeader content={page} always home="../" />
+      <SiteHeader content={page} always home="../" afhHref="./" current />
       <BackToTop />
     </main>
   );

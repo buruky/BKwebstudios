@@ -43,21 +43,22 @@
 }
 .feature .line { margin: 12px 0 0; }
 
-/* Pricing: the package card beside the care plan and terms. */
-.pricing {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(16px, 2.4vw, 40px);
-  align-items: start;
+/* Pricing add-ons: name on the left, price on the right, hairlines between. */
+.addonNote { margin: 14px 0 16px; padding-bottom: 16px; border-bottom: 1px solid rgb(var(--ink-rgb) / 0.2); }
+.addons { list-style: none; margin: 0 0 24px; padding: 0; flex: 1; display: grid; align-content: start; }
+.addons li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
+  font-size: 13.5px;
+  line-height: 1.4;
 }
-.tier { translate: none; }
-.side { display: grid; gap: 24px; }
-
-
+.addonPrice { white-space: nowrap; font-weight: 700; }
 
 @media (max-width: 900px) {
   .why, .features { grid-template-columns: 1fr 1fr; }
-  .pricing { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .why, .features { grid-template-columns: 1fr; }

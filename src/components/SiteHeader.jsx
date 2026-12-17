@@ -3,9 +3,10 @@ import PillButton from "./PillButton.jsx";
 
 // Clean header for the rest of the site: slides down once the sections have covered the hero, the same under every
 // hero. Underlines the section you are in. Other pages (/work) pass `always` and a `home` link for the logo.
-export default function SiteHeader({ content, always = false, home = "#top" }) {
+// `afhHref`: the link to the AFH page, relative to this page. `current`: this IS the AFH page.
+export default function SiteHeader({ content, always = false, home = "#top", afhHref, current = false }) {
   const [show, setShow] = useState(always);
-  const [current, setCurrent] = useState(null);
+  const [here, setHere] = useState(null);
   useEffect(() => {
     const ids = content.nav.map((n) => n.href.slice(1));
     let raf = 0;
@@ -19,7 +20,7 @@ export default function SiteHeader({ content, always = false, home = "#top" }) {
         // Contact is the last section and too short to scroll its top under the header, so at the very bottom of
         // the page it counts as the current one.
         const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-        setCurrent(atBottom ? ids.at(-1) : here ?? null);
+        setHere(atBottom ? ids.at(-1) : here ?? null);
       });
     };
     onScroll();
@@ -35,8 +36,9 @@ export default function SiteHeader({ content, always = false, home = "#top" }) {
       </a>
       <nav className="site-nav" aria-label="Sections">
         {content.nav.map((n) => (
-          <a key={n.href} href={n.href} aria-current={current === n.href.slice(1) ? "location" : undefined}>{n.label}</a>
+          <a key={n.href} href={n.href} aria-current={here === n.href.slice(1) ? "location" : undefined}>{n.label}</a>
         ))}
+        {afhHref && <a href={afhHref} aria-current={current ? "page" : undefined}>{content.afh.link}</a>}
       </nav>
       <PillButton className="site-book" href={content.primary.href}>{content.primary.label}</PillButton>
     </header>

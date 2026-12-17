@@ -903,3 +903,13 @@
   flex-wrap: wrap;
 }
 .afhLink .line { margin: 6px 0 0; max-width: 60ch; }
+
+/* Two pills side by side, centred under a project list: "See more" and the AFH page on home, booking and the AFH
+   page on /work. They stack on narrow phones. */
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 16px;
+  margin: clamp(40px, 5vw, 72px) auto 0;
+}

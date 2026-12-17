@@ -33,7 +33,10 @@ export default function Sections({ content }) {
       <div className={s.chapter}>
         <Section id="work" note={notes.work} title={navLabel("#work")} bridge={bridges.work}>
           <WorkList work={work.slice(0, 3)} />
-          <PillButton className={`${s.cta} ${s.centerCta} ${s.ghost}`} href="./work/">{content.allWork}</PillButton>
+          <div className={s.ctaRow}>
+            <PillButton className={`${s.cta} ${s.ghost}`} href="./work/">{content.allWork}</PillButton>
+            <PillButton className={`${s.cta} ${s.ghost}`} href={`./${content.afh.path}`}>{content.afh.workLink}</PillButton>
+          </div>
         </Section>
 
         <Section id="about" note={notes.about} title={about.title} bridge={bridges.about}>
@@ -140,7 +143,7 @@ export default function Sections({ content }) {
         </section>
       </div>
 
-      <Footer content={content} />
+      <Footer content={content} afhHref={`./${content.afh.path}`} />
     </div>
   );
 }
@@ -184,7 +187,7 @@ export function WorkList({ work, details = false }) {
   );
 }
 
-export function Footer({ content, home = "#top" }) {
+export function Footer({ content, home = "#top", afhHref }) {
   const { reviews } = content;
   return (
     <footer className={s.footer}>
@@ -194,6 +197,7 @@ export function Footer({ content, home = "#top" }) {
       </div>
       <nav className={s.footNav} aria-label="Footer">
         {content.nav.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
+        {afhHref && <a href={afhHref}>{content.afh.link}</a>}
       </nav>
       <small className={s.copy}>© {new Date().getFullYear()} {content.name}</small>
       <p className={s.madeBy}>

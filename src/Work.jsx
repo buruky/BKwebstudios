@@ -25,11 +25,14 @@ export default function Work() {
         </header>
         <section id="work" className={`${s.section} ${s.workPage}`} aria-label={content.nav[0].label}>
           <WorkList work={content.work} details />
-          <PillButton className={`${s.cta} ${s.centerCta} ${s.r}`} href={content.primary.href}>{content.primary.label}</PillButton>
+          <div className={`${s.ctaRow} ${s.r}`}>
+            <PillButton className={s.cta} href={content.primary.href}>{content.primary.label}</PillButton>
+            <PillButton className={`${s.cta} ${s.ghost}`} href={`../${content.afh.path}`}>{content.afh.workLink}</PillButton>
+          </div>
         </section>
-        <Footer content={page} home="../" />
+        <Footer content={page} home="../" afhHref={`../${content.afh.path}`} />
       </div>
-      <SiteHeader content={page} always home="../" />
+      <SiteHeader content={page} always home="../" afhHref={`../${content.afh.path}`} />
       <BackToTop />
     </main>
   );

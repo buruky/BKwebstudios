@@ -116,6 +116,59 @@ export const content = {
       { q: "Do you only work with Seattle businesses?", a: "No. I'm based in Seattle, but I work with businesses anywhere. The free call is by phone." },
     ],
   },
+  // The /adult-family-homes/ page (AFH.jsx). DRAFT wording, Dec 2026. No testimonials yet.
+  afh: {
+    path: "adult-family-homes/",
+    homeLink: { title: "Run an adult family home?", line: "See the site package built for AFHs: open room banner, case manager page, caregiver hiring and more.", cta: "Websites for adult family homes" },
+    title: "Websites for adult family homes",
+    metaTitle: "Websites for adult family homes in Washington",
+    note: "Families, case managers and caregivers all look you up before they call. Give them one place that shows your home, your care and your reviews.",
+    why: {
+      title: "Why a website",
+      note: "Your reviews already say you give great care. A website puts them to work.",
+      points: [
+        { name: "Families search first", line: "Most families check Google before they ever call a home. A clear site with photos and reviews turns that search into a tour." },
+        { name: "Fill rooms without agency fees", line: "Placement agencies often charge about a month of rent for each resident they send you. Families and case managers who find you directly cost nothing." },
+        { name: "Hire caregivers faster", line: "A careers page with a short application sends every applicant straight to your email, so you can call the good ones the same day." },
+      ],
+    },
+    features: {
+      title: "Built for AFHs",
+      note: "Everything an adult family home needs, ready on launch day.",
+      items: [
+        { name: "Open room banner", line: "Show when a room is open, right at the top of the site. Text me when a room opens or fills and I'll change it." },
+        { name: "Case manager page", line: "Your care levels, specialties, languages spoken and a direct phone line, all on one page that case managers can check quickly." },
+        { name: "Printable fact sheet", line: "A one-page PDF of your home that families and case managers can download, print or forward." },
+        { name: "Caregiver hiring page", line: "A short application, about 5 minutes, that goes straight to your email with the applicant's availability and certifications." },
+        { name: "Live Google reviews", line: "Your newest reviews show on the site automatically, plus a QR code you can print so families can leave one." },
+        { name: "Google and Room and Care profiles", line: "I set up or tune your Google Business Profile and help you complete your Room and Care profile, which DSHS case managers use to match residents with homes." },
+        { name: "Care levels and photo tour", line: "A page for each level of care you offer, and a room-by-room photo tour of your home." },
+        { name: "More than one home", line: "Run several homes? One site covers all of them, each with its own page, address and open rooms." },
+        { name: "You own everything", line: "Your domain is in your name, and your reviews and listings stay yours. No lock-in." },
+      ],
+    },
+    work: { title: "AFH work", note: "Adult family home sites I designed and built. Tap one to see it live." },
+    pricing: {
+      title: "Pricing",
+      note: "One package with everything above. Your exact quote comes after the free call.",
+      name: "AFH package",
+      pricePrefix: "From",
+      items: ["Everything in Built for AFHs", "Up to 7 pages", "Basic SEO", "Launched within about 2 weeks"],
+      care: { name: "AFH care plan", line: "Open room updates, new photos and caregiver job posts, whenever you need them." },
+      note2: "A second language for families who read it best is quoted separately.",
+    },
+    faq: {
+      title: "FAQ",
+      items: [
+        { q: "I already get referrals. Do I need a website?", a: "Referrals still look you up before they call. A site shows them your care, your rooms and your reviews, and gives case managers the details they need." },
+        { q: "Can you keep the open room banner up to date?", a: "Yes. On the care plan, send me a text when a room opens or fills and I'll update the site." },
+        { q: "Does the site keep resident information?", a: "No. The site holds no resident records. Tour requests and job applications go straight to your email." },
+        { q: "What do I need to give you?", a: "Photos of the home, the care you offer, and your license and contact details. I'll write the rest with you." },
+        { q: "How long does it take?", a: "Most AFH sites are live within about 2 weeks." },
+      ],
+    },
+    bookNote: "Interested in: Adult family home website",
+  },
   // Footer link only for now; real quotes could go here once there are Google reviews to show.
   reviews: { cta: "Leave a review on Google", href: "https://g.page/r/Ce9UX-F5xU9kEBM/review" },
   contact: {

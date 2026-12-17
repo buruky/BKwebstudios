@@ -892,3 +892,14 @@
   .footNav { order: 3; flex-basis: 100%; justify-content: space-between; gap: 12px; }
   .footNav a { font-size: 10px; letter-spacing: 0.14em; }
 }
+
+/* Home Pricing: the card that leads to the AFH page, across the full row under the care plan and terms. */
+.afhLink {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+}
+.afhLink .line { margin: 6px 0 0; max-width: 60ch; }

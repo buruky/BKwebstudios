@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 const page = "dist/index.html";
-const { render, jsonLd, content, SITE } = await import(pathToFileURL("dist-ssr/entry-server.js").href);
+const { render, jsonLd, afhJsonLd, content, SITE } = await import(pathToFileURL("dist-ssr/entry-server.js").href);
 
 const html = await readFile(page, "utf8");
 const marker = '<div id="root"></div>';
@@ -32,5 +32,21 @@ const work = html
 await mkdir("dist/work", { recursive: true });
 await writeFile("dist/work/index.html", work);
 
+// /adult-family-homes/: the same shell one folder down, with its own meta and its own JSON-LD (service + FAQ).
+const afhUrl = `${SITE}${content.afh.path}`;
+const afhTitle = `${content.afh.metaTitle} · ${content.name}`;
+const afh = html
+  .replaceAll('"./', '"../')
+  .replace(/<title>.*?<\/title>/, `<title>${afhTitle}</title>`)
+  .replace(/(<meta name="description" content=")[^"]*/, `$1${content.afh.note}`)
+  .replace(/(<link rel="canonical" href=")[^"]*/, `$1${afhUrl}`)
+  .replace(/(<meta property="og:url" content=")[^"]*/, `$1${afhUrl}`)
+  .replace(/(<meta property="og:title" content=")[^"]*/, `$1${afhTitle}`)
+  .replace(/(<meta property="og:description" content=")[^"]*/, `$1${content.afh.note}`)
+  .replace(marker, `<div id="root">${body("afh", "../")}</div>`)
+  .replace("</head>", `<script type="application/ld+json">${afhJsonLd()}</script>\n</head>`);
+await mkdir("dist/adult-family-homes", { recursive: true });
+await writeFile("dist/adult-family-homes/index.html", afh);
+
 await rm("dist-ssr", { recursive: true, force: true });
-console.log("prerender: wrote", page, "and dist/work/index.html");
+console.log("prerender: wrote", page, "dist/work/index.html and dist/adult-family-homes/index.html");

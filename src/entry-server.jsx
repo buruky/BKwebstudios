@@ -1,13 +1,14 @@
 import { renderToString } from "react-dom/server";
 import App from "./App.jsx";
 import Work from "./Work.jsx";
+import AFH from "./AFH.jsx";
 import { content } from "./content.js";
 
 export { content };
 
 // Build-time prerender (scripts/prerender.js): the page's HTML for crawlers and no-JS fetchers. The browser still
 // renders from scratch with createRoot (main.jsx), so the saved/?style= hero can differ from this default one.
-export const render = (page) => renderToString(page === "work" ? <Work /> : <App />);
+export const render = (page) => renderToString(page === "work" ? <Work /> : page === "afh" ? <AFH /> : <App />);
 
 // The live address (bkwebstudios.com redirects here). Keep in step with the canonical in index.html.
 export const SITE = "https://www.bkwebstudios.com/";
@@ -68,4 +69,29 @@ export function jsonLd() {
   };
   // "<" escaped so no string in the data can close the script tag.
   return JSON.stringify({ "@context": "https://schema.org", "@graph": [business, founder, website, faqPage] }).replaceAll("<", "\\u003c");
+}
+
+const ld = (graph) => JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c");
+
+// The AFH page: the service it offers and its own FAQ.
+export function afhJsonLd() {
+  const { afh } = content;
+  const url = `${SITE}${afh.path}`;
+  return ld([
+    {
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: afh.title,
+      serviceType: "Website design for adult family homes",
+      description: afh.note,
+      provider: { "@id": `${SITE}#business` },
+      areaServed: { "@type": "State", name: "Washington" },
+      url,
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: afh.faq.items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    },
+  ]);
 }

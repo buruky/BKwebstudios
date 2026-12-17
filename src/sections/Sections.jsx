@@ -98,6 +98,14 @@ export default function Sections({ content }) {
             <ul className={`${s.terms} ${s.r}`} style={{ "--i": 4 }}>
               {pricing.terms.map((t) => <li key={t}>{t}</li>)}
             </ul>
+            {/* The way into the AFH page (/adult-family-homes/). */}
+            <div className={`${s.extra} ${s.afhLink} ${s.r}`} style={{ "--i": 5 }}>
+              <div>
+                <h3 className={s.tierName}>{content.afh.homeLink.title}</h3>
+                <p className={s.line}>{content.afh.homeLink.line}</p>
+              </div>
+              <PillButton className={`${s.cta} ${s.small} ${s.ghost}`} href={`./${content.afh.path}`}>{content.afh.homeLink.cta}</PillButton>
+            </div>
           </div>
         </Section>
       </div>

@@ -1,0 +1,64 @@
+/* The /adult-family-homes/ page. Everything else comes from Sections.module.css; these are only the AFH layouts. */
+
+.bannerTitle { max-width: 14ch; margin-inline: auto; font-size: clamp(44px, 6.4vw, 96px); text-wrap: balance; }
+.bannerCta { margin: 28px auto 0; width: fit-content; }
+
+/* Why: three numbered reasons in a row. */
+.why {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2.4vw, 40px);
+  counter-reset: why;
+}
+.why li { counter-increment: why; border-top: 1px solid rgb(var(--ink-rgb) / 0.25); padding-top: 18px; }
+.why li::before {
+  content: "0" counter(why);
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+.whyName {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.2;
+}
+.why .line { margin: 0; }
+
+/* Built for AFHs: cards in a 3-column grid. */
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 1.6vw, 24px);
+}
+.feature .line { margin: 12px 0 0; }
+
+/* Pricing: the package card beside the care plan and terms. */
+.pricing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2.4vw, 40px);
+  align-items: start;
+}
+.tier { translate: none; }
+.side { display: grid; gap: 24px; }
+
+
+
+@media (max-width: 900px) {
+  .why, .features { grid-template-columns: 1fr 1fr; }
+  .pricing { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .why, .features { grid-template-columns: 1fr; }
+}

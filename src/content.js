@@ -34,6 +34,7 @@ export const content = {
   madeBy: "This site was designed and built by hand by Buruk. Yours could be next.", // DRAFT: footer brag line
   sectionNotes: {
     work: "Real sites I designed and built for local businesses. Tap one to see it live.",
+    reviews: "What clients wrote about working with me, on Google.", // DRAFT
     about: "One person from start to finish. You talk to the person who builds your site.",
     pricing: "Two clear packages. Anything bigger gets a quote after the free call.", // DRAFT
     process: "Four steps, and you see the whole site on a preview link before it goes live.",
@@ -45,7 +46,8 @@ export const content = {
   stamp: "Designed & built by hand ✦ Seattle, WA ✦ ",
   // DRAFT: the one line at the end of each section that leads into the next.
   bridges: {
-    work: { text: "That's the work. Here's who builds it.", to: "#about" },
+    work: { text: "That's the work. Here's what clients say.", to: "#reviews" },
+    reviews: { text: "Now meet the person behind it.", to: "#about" },
     about: { text: "Here's how working together goes.", to: "#process" },
     process: { text: "Four steps, about two weeks. Here's what it costs.", to: "#pricing" },
     pricing: { text: "Ready when you are. Pick a time below.", to: "#book" },
@@ -187,8 +189,22 @@ export const content = {
     },
     bookNote: "Interested in: Adult family home website",
   },
-  // Footer link only for now; real quotes could go here once there are Google reviews to show.
-  reviews: { cta: "Leave a review on Google", href: "https://g.page/r/Ce9UX-F5xU9kEBM/review" },
+  // `cta` + `href`: the write-a-review pill (under the reviews and in the footer). `items`: copied by hand from the Google profile (`profile`), word
+  // for word, typos included. `mark` is the end of the quote, underlined in teal. `excerpt`: the full review is longer.
+  reviews: {
+    cta: "Leave a review on Google",
+    href: "https://g.page/r/Ce9UX-F5xU9kEBM/review",
+    title: "Client reviews", // DRAFT
+    profile: "https://g.page/r/Ce9UX-F5xU9kEBM",
+    source: "Google review",
+    items: [
+      { name: "Ariam Mehtsentu", business: "Always with Compassion", excerpt: true,
+        quote: "Since launching our website, we have gained greater visibility in the community, received more inquiries and referrals, and have even ",
+        mark: "started building a waiting list for future residents." },
+      { name: "Stiroman Tesfamichael", business: "Roman Massage Therapy",
+        quote: "He's super fast on task and excellent at his work im truly impressed am happy with the results he's also very supportive and there is no waiting list for him he gets the job done." },
+    ],
+  },
   contact: {
     closing: "You did the hard work. Let's show it off.", // the page's last big line, under the calendar. From Buruk's idea
     email: "burukyimesgen@gmail.com",

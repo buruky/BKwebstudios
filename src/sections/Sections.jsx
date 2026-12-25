@@ -9,10 +9,10 @@ export const shots =Object.fromEntries(
     .map(([path, url]) => [path.split("/").pop().replace(".webp", ""), url]),
 );
 
-// Work, About | Process, Pricing | Book, FAQ, closing line + contact, then the footer. One look under every hero (see sections-brief.md).
+// Work, Reviews, About | Process, Pricing | Book, FAQ, closing line + contact, then the footer. One look under every hero (see sections-brief.md).
 export default function Sections({ content }) {
   const { sectionNotes: notes, bridges } = content;
-  const { work, about, pricing, process, faq, contact } = content;
+  const { work, reviews, about, pricing, process, faq, contact } = content;
   const navLabel = (href) => content.nav.find((n) => n.href === href).label;
 
   const sheetRef = useReveal();
@@ -37,6 +37,25 @@ export default function Sections({ content }) {
             <PillButton className={`${s.cta} ${s.ghost}`} href="./work/">{content.allWork}</PillButton>
             <PillButton className={`${s.cta} ${s.ghost}`} href={`./${content.afh.path}`}>{content.afh.workLink}</PillButton>
           </div>
+        </Section>
+
+        <Section id="reviews" note={notes.reviews} title={reviews.title} bridge={bridges.reviews}>
+          <div className={s.reviews}>
+            {reviews.items.map((r, i) => (
+              <figure key={r.name} className={`${s.quote} ${s.r}`} style={{ "--i": i }}>
+                <span className={s.stars} role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote>“{r.quote}{r.mark && <span className={s.marked}>{r.mark}</span>}”</blockquote>
+                <figcaption>
+                  <span className={s.quoteName}>{r.name}</span>
+                  {r.business && <span className={s.line}>{r.business}</span>}
+                  <a className={s.type} href={reviews.profile} target="_blank" rel="noopener">
+                    {reviews.source}{r.excerpt && " · Excerpt"}
+                  </a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <PillButton className={`${s.cta} ${s.centerCta} ${s.ghost}`} href={reviews.href}>{reviews.cta}</PillButton>
         </Section>
 
         <Section id="about" note={notes.about} title={about.title} bridge={bridges.about}>
